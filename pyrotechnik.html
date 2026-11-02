@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#112e50">
 <title>Yachtschule Schwaiger – Pyrotechnik Lern-App</title>
-<script type="text/javascript" src="/86AAF7CD-A199-463A-BEEF-AEE7400B3F0D/main.js?attr=1UHoYdIiqNy5YAXHNggbtCftir1PpVXA_MSx9eDvGJHh2mdp06udXvAjLnwMPOkP7_5BO4-qQrLKZtAEvWLIaNcfVvBOWuTn5mwaRgi6rgTGViNSAIu_Zsctwb7ZYPRwg3QedMc-sDVtdwtLRfxmZ3-RYHUAB_PuwkAEdACyG6WLwo6lJGi9e6I4uLH4AvUi8qRxx6QXhRFPyOagqxha26GRO1WfZ78T2--0wDI3JeOYw4magUagZ50tWkcWr7CXpdJZHYGthLzLZyDRbnBpvOAMrSpdmyUepM8Lb6JlGTGBtxRDEu9v3bXmkbIlMXb-" charset="UTF-8"></script><script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Sah2F6roUix_-KmOBAuVTxd6CNLI10VgEUCXSZOiQxLNFl9r1uCo0WHE56c8mL0x-5EWOqda4nJsf2aOQOCVkMuh9zdePZIUbZCJXDdrsbufvfDqEdDSrq8QnBfFjMcrh7R4ET1SqbYSmUuyhv-ac4KKNOeHdma3uFpZ2QNdIsFNHYE1ACUKaXUdj1zyrEMQRz7M0QW0tT0uYI079iYdcnIMMCiK2TLSnJ_rUFc1-4yAiafjLKuZwiPemnrEQpdMCH61fKiwWk7FI9ZmnfxdUUykEdpsGdXIE0N0P5OZBB9H7ZCBpMZr5DxYhkWBcc5t" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://me.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMDlkMGM4MWY1OWE1OTRiNzNmMGM4MTc5NCZmbj1weXJvdGVjaG5pay5odG1sJmNkPWF0dGFjaG1lbnQmdHM9NDk4MDY1JnA9ZnMmY2lkPTEmc2lnPWE4Zjg2YWFjMGE4ZDIyZTE5M2Y2Yzk5MTc1ODdhZDhhMmEwOTZlMDQ2MzFmMWRmOTc3NjBhYTE0ZWFkYjIzZjQmdj0w"/><style>
+<style>
 :root{--blue:#112e50;--gold:#d4a52a;--cream:#f6f1e4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--blue);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -13,6 +13,34 @@ header{background:var(--blue);color:#fff;padding:22px 24px}.brand{max-width:760p
 main{max-width:760px;margin:32px auto;padding:0 20px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:#7c641f}h1{font-family:Georgia,serif;font-size:clamp(30px,6vw,44px);margin:10px 0 12px;line-height:1.14}.intro{color:#516074;line-height:1.6;margin:0 0 24px}
 .card{padding:26px;background:#fff;border:1px solid #e4e3df;border-radius:20px;box-shadow:0 12px 40px #112e5009}.grid{display:grid;gap:10px}.startbtn{width:100%;font:inherit;text-align:left;padding:15px 17px;border:1px solid #dce2e8;background:white;color:var(--blue);border-radius:12px;cursor:pointer}.startbtn:hover{background:#f9f6ed;border-color:var(--gold)}.startbtn b{display:block}.startbtn span{display:block;font-size:13px;color:#607086;margin-top:3px}
 .meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#536377}.track{height:5px;background:#eee;border-radius:9px;margin:14px 0 25px}.bar{height:100%;background:var(--gold);border-radius:9px;transition:width .2s}h2{font-size:22px;line-height:1.4;margin:0 0 22px}.answers{display:grid;gap:10px}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #c58c00;outline-offset:4px}.answer{display:flex;align-items:center;gap:12px;width:100%;padding:15px;text-align:left;border:1px solid #dce2e8;background:#fff;color:var(--blue);border-radius:12px;line-height:1.45}.answer:hover:not(:disabled){background:#f9f6ed;border-color:var(--gold)}.letter{display:grid;place-items:center;flex:0 0 28px;height:28px;border:1px solid #ccd5de;border-radius:50%;font-size:12px;font-weight:700}.answer:disabled{cursor:default;opacity:1}.answer.good{border-color:#21805b;background:#edf8f1;color:#175238}.answer.bad{border-color:#b64b45;background:#fff0ef;color:#90342e}.feedback{line-height:1.5;margin:18px 0 0;font-weight:650}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.primary,.secondary{padding:12px 22px;border:0;border-radius:99px;font-weight:750}.primary{background:var(--gold);color:var(--blue)}.secondary{background:#edf1f5;color:var(--blue)}.result-number{font-size:64px;line-height:1.1;font-weight:800;margin:12px 0;color:var(--blue)}footer{font-size:12px;color:#657184;line-height:1.7;text-align:center;padding:25px 12px}[hidden]{display:none!important}@media(max-width:500px){main{margin-top:22px}.card{padding:19px}h2{font-size:20px}.answer{padding:12px}}
+
+/* Mobile: readable text, large touch targets and safe screen edges. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:16px;min-height:100svh}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:48px}
+.startbtn,.answer,h2,.eyebrow,.meta{overflow-wrap:anywhere;min-width:0}
+.answer>span:last-child{min-width:0}
+.answer{align-items:flex-start}
+.letter{margin-top:2px}
+header{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-top:max(18px,env(safe-area-inset-top))}
+main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+footer{padding-bottom:max(25px,env(safe-area-inset-bottom))}
+@media(hover:hover){.answer:hover:not(:disabled),.startbtn:hover{background:#f9f6ed;border-color:var(--gold)}}
+@media(hover:none){.answer:hover:not(:disabled),.startbtn:hover{background:#fff;border-color:#dce2e8}}
+@media(max-width:600px){
+ header{padding-bottom:16px}.brand{font-size:16px}
+ main{margin:20px auto}.card{padding:18px;border-radius:16px}
+ .intro{line-height:1.5;margin-bottom:18px}
+ h2{font-size:20px;line-height:1.4;margin-bottom:18px}
+ .eyebrow{font-size:11px;letter-spacing:.08em;line-height:1.5}
+ .meta{flex-wrap:wrap;gap:4px 12px}.track{margin:12px 0 18px}
+ .answer{padding:14px 12px;gap:10px;font-size:16px;line-height:1.5}
+ .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}
+ .actions button{width:100%;border-radius:12px;padding:14px 12px;white-space:normal}
+ .startbtn{padding:16px 14px;line-height:1.45}
+ .result-number{font-size:clamp(40px,12vw,64px)}
+}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 </head>
 <body>
@@ -29,7 +57,7 @@ main{max-width:760px;margin:32px auto;padding:0 20px}.eyebrow{font-size:12px;fon
 <div class="actions"><button id="next" class="primary" hidden>Nächste Frage →</button><button id="quit" class="secondary">Beenden</button></div>
 </section>
 <section id="result" class="card" hidden>
-<div class="eyebrow" id="resultLabel">Auswertung</div><div id="total" class="result-number"></div><h2 id="resultTitle"></h2><p id="summary" class="intro"></p>
+<div class="eyebrow" id="resultLabel">Auswertung</div><div id="total" class="result-number"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="summary" class="intro"></p>
 <div class="actions"><button id="repeat" class="primary" hidden>Falsche Fragen wiederholen</button><button id="restart" class="secondary">Zur Auswahl</button></div>
 </section>
 </main>
@@ -42,9 +70,9 @@ function shuffle(list){return [...list].sort(()=>Math.random()-.5)}
 function setup(){const box=$('startOptions');box.replaceChildren();addStart('Alle 50 Fragen','Den gesamten Fragenkatalog durchgehen.',questions,'all');addStart('Prüfungssimulation','8 zufällige Fragen wie im Katalog angegeben.',shuffle(questions).slice(0,8),'exam');for(const [section,topic] of sections){const list=questions.filter(q=>q.section===section);addStart(section+' · '+topic,list.length+' Fragen',list,'all')}}
 function addStart(title,desc,list,kind){const b=document.createElement('button');b.className='startbtn';const strong=document.createElement('b');strong.textContent=title;const small=document.createElement('span');small.textContent=desc;b.append(strong,small);b.onclick=()=>start(list,kind);$('startOptions').append(b)}
 function start(list,kind='all',review=false){pool=[...list];i=0;correct=0;wrong=[];isReview=review;mode=kind;$('home').hidden=true;$('quiz').hidden=false;$('result').hidden=true;show()}
-function show(){answered=false;const q=pool[i];$('count').textContent=(isReview?'Wiederholung · ':'')+'Frage '+(i+1)+' von '+pool.length;$('score').textContent=correct+' richtig';$('bar').style.width=(i/pool.length*100)+'%';$('topic').textContent=q.code+' · '+q.topic;$('question').textContent=q.q;$('answers').replaceChildren();$('feedback').textContent='';$('next').hidden=true;shuffle(q.a.map((text,index)=>({text,index}))).forEach((a,n)=>{const b=document.createElement('button');b.className='answer';const l=document.createElement('span');l.className='letter';l.textContent=String.fromCharCode(65+n);const t=document.createElement('span');t.textContent=a.text;b.append(l,t);b.onclick=()=>choose(a.index,b);b.dataset.index=a.index;$('answers').append(b)});$('question').focus()}
-function choose(index,selected){if(answered)return;answered=true;const q=pool[i],ok=index===q.c;if(ok)correct++;else wrong.push(q);for(const b of $('answers').children){b.disabled=true;if(Number(b.dataset.index)===q.c){b.classList.add('good');b.querySelector('.letter').textContent='✓'}}if(!ok){selected.classList.add('bad');selected.querySelector('.letter').textContent='×'}$('feedback').textContent=ok?'Richtig!':'Noch nicht richtig. Die grün markierte Antwort ist korrekt.';$('score').textContent=correct+' richtig';$('bar').style.width=((i+1)/pool.length*100)+'%';$('next').textContent=i===pool.length-1?'Auswertung ansehen →':'Nächste Frage →';$('next').hidden=false;$('next').focus()}
-function finish(){ $('quiz').hidden=true;$('result').hidden=false;$('resultLabel').textContent=isReview?'Wiederholung abgeschlossen':'Dein Ergebnis';$('total').textContent=correct+' / '+pool.length;$('resultTitle').textContent=wrong.length?'Weiter so – Übung macht sicher.':'Alle Antworten richtig!';$('summary').textContent=wrong.length?'Du kannst die '+wrong.length+' falsch beantwortete'+(wrong.length===1?' Frage':'n Fragen')+' gleich noch einmal üben.':'Sehr gut! Starte erneut oder übe ein Sachgebiet.';$('repeat').hidden=wrong.length===0;$('resultTitle').focus()}
-$('next').onclick=()=>{if(i<pool.length-1){i++;show()}else finish()};$('repeat').onclick=()=>start(wrong,'review',true);$('restart').onclick=()=>{$('result').hidden=true;$('home').hidden=false};$('quit').onclick=()=>{$('quiz').hidden=true;$('home').hidden=false};setup();
+function show(){answered=false;const q=pool[i];$('count').textContent=(isReview?'Wiederholung · ':'')+'Frage '+(i+1)+' von '+pool.length;$('score').textContent=correct+' richtig';$('bar').style.width=(i/pool.length*100)+'%';$('topic').textContent=q.code+' · '+q.topic;$('question').textContent=q.q;$('answers').replaceChildren();$('feedback').textContent='';$('next').hidden=true;shuffle(q.a.map((text,index)=>({text,index}))).forEach((a,n)=>{const b=document.createElement('button');b.className='answer';const l=document.createElement('span');l.className='letter';l.textContent=String.fromCharCode(65+n);const t=document.createElement('span');t.textContent=a.text;b.append(l,t);b.onclick=()=>choose(a.index,b);b.dataset.index=a.index;$('answers').append(b)});$('question').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+function choose(index,selected){if(answered)return;answered=true;const q=pool[i],ok=index===q.c;if(ok)correct++;else wrong.push(q);for(const b of $('answers').children){b.disabled=true;if(Number(b.dataset.index)===q.c){b.classList.add('good');b.querySelector('.letter').textContent='✓'}}if(!ok){selected.classList.add('bad');selected.querySelector('.letter').textContent='×'}$('feedback').textContent=ok?'Richtig!':'Noch nicht richtig. Die grün markierte Antwort ist korrekt.';$('score').textContent=correct+' richtig';$('bar').style.width=((i+1)/pool.length*100)+'%';$('next').textContent=i===pool.length-1?'Auswertung ansehen →':'Nächste Frage →';$('next').hidden=false;/* Keep the selected answer in view on touch screens. */if(window.matchMedia('(hover:hover) and (pointer:fine)').matches)$('next').focus({preventScroll:true})}
+function finish(){ $('quiz').hidden=true;$('result').hidden=false;$('resultLabel').textContent=isReview?'Wiederholung abgeschlossen':'Dein Ergebnis';$('total').textContent=correct+' / '+pool.length;$('resultTitle').textContent=wrong.length?'Weiter so – Übung macht sicher.':'Alle Antworten richtig!';$('summary').textContent=wrong.length?'Du kannst die '+wrong.length+' falsch beantwortete'+(wrong.length===1?' Frage':'n Fragen')+' gleich noch einmal üben.':'Sehr gut! Starte erneut oder übe ein Sachgebiet.';$('repeat').hidden=wrong.length===0;$('resultTitle').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+$('next').onclick=()=>{if(i<pool.length-1){i++;show()}else finish()};$('repeat').onclick=()=>start(wrong,'review',true);$('restart').onclick=()=>{$('result').hidden=true;$('home').hidden=false;window.scrollTo({top:0,behavior:'instant'})};$('quit').onclick=()=>{$('quiz').hidden=true;$('home').hidden=false;window.scrollTo({top:0,behavior:'instant'})};setup();
 </script>
 </body></html>
