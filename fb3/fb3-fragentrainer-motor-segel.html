@@ -83,7 +83,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:14px 5px 25px
 <p class="muted">Training: sofortige Rückmeldung. Prüfung: alle Sachgebiete, Auswertung erst am Ende.</p>
 <div class="statgrid"><div class="stat"><b id="seen">0</b><span>Bearbeitet</span></div><div class="stat"><b id="mastered">0</b><span>Zuletzt richtig</span></div><div class="stat"><b id="errors">0</b><span>Zuletzt falsch</span></div></div>
 <div class="row between"><span class="muted" id="storageStatus">Lernfortschritt wird auf diesem Gerät gespeichert.</span><button id="reset" class="subtle">Fortschritt zurücksetzen</button></div>
-<button id="resume" class="primary" hidden>Fortsetzen</button>
+<div class="row"><button id="resume" class="primary" hidden>Fortsetzen</button><button id="endStart" class="secondary" hidden>Runde beenden</button></div>
 </section>
 <section id="quiz" class="card" hidden>
 <div class="row between"><b id="count"></b><span id="score" class="muted"></span></div>
@@ -93,7 +93,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:14px 5px 25px
 <img id="figure" alt="Originalabbildung zur Frage" hidden>
 <div id="answers"></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
-<div class="row quiznav"><button id="back" class="secondary" hidden>Zurück</button><button id="next" class="primary">Nächste Frage</button><button id="finish" class="primary" hidden>Prüfung abgeben</button></div>
+<div class="row quiznav"><button id="back" class="secondary" hidden>Zurück</button><button id="next" class="primary">Nächste Frage</button><button id="finish" class="primary" hidden>Prüfung abgeben</button><button id="endQuiz" class="secondary">Runde beenden</button></div>
 <button id="homeQuiz" class="subtle">Zum Startmenü</button>
 </section>
 <section id="done" class="card" hidden>
@@ -141,7 +141,7 @@ function refreshStart(){let sel=selection(),seen=sel.filter(id=>stats[id]).lengt
  $('seen').textContent=seen+' / '+sel.length;$('mastered').textContent=good;$('errors').textContent=bad;
  $('errorBtn').textContent='Fehlertraining ('+bad+')';$('errorBtn').disabled=!bad;
  $('examBtn').textContent=catalog==='E'?'Prüfungssimulation E · 30 Fragen':'Prüfungssimulation · 30 Zufallsfragen';
- $('resume').hidden=!validSession(session);
+ $('resume').hidden=!validSession(session);$('endStart').hidden=!validSession(session);
  if(validSession(session))$('resume').textContent='Fortsetzen · Frage '+(session.i+1)+' / '+session.items.length;
  write(KEYS.config,{catalog,area:$('area').value});if(!available)$('storageStatus').textContent='Speicherung im Browser nicht verfügbar.'}
 function setCatalog(value){catalog=value;initArea('ALL')}
@@ -173,25 +173,31 @@ function render(){const s=session,item=s.items[s.i],q=MAP.get(item.id),exam=s.mo
  $('next').hidden=exam?s.i===s.items.length-1:!done;
  $('next').textContent=!exam&&s.i===s.items.length-1?'Ergebnis anzeigen':'Nächste Frage';
  $('finish').hidden=!exam||s.i!==s.items.length-1;
+ $('endQuiz').hidden=answered===s.items.length;
 }
 function choose(n){let s=session,item=s.items[s.i],exam=s.mode==='exam';if(!exam&&item.chosen!==null)return;item.chosen=n;if(!exam)record(item.id,n===MAP.get(item.id).c);saveSession();render()}
 function next(){if(!session)return;let s=session;if(s.mode!=='exam'&&s.items[s.i].chosen===null)return;if(s.i===s.items.length-1){end();return}s.i++;saveSession();render();window.scrollTo(0,0)}
 function back(){if(session?.mode==='exam'&&session.i>0){session.i--;saveSession();render();window.scrollTo(0,0)}}
-function end(){let s=session;if(!s)return;let exam=s.mode==='exam',unanswered=s.items.filter(x=>x.chosen===null).length;if(exam&&unanswered&&!confirm(unanswered+' Fragen sind unbeantwortet und werden als falsch gewertet. Prüfung wirklich abgeben?'))return;
- let total=s.items.length,correct=s.items.filter(x=>x.chosen===MAP.get(x.id).c).length;let incorrect=s.items.filter(x=>x.chosen!==MAP.get(x.id).c);
- if(exam)for(let x of s.items)record(x.id,x.chosen===MAP.get(x.id).c);
- let groups=Object.keys(GROUPS).map(a=>{let list=s.items.filter(x=>areaOf(x.id)===a);return {a,n:list.length,c:list.filter(x=>x.chosen===MAP.get(x.id).c).length}}).filter(g=>g.n);
+function endEarly(){let s=session;if(!validSession(s))return;let answered=s.items.filter(x=>x.chosen!==null).length;
+ if(answered===s.items.length){end();return}
+ if(!confirm('Runde jetzt beenden? '+answered+' von '+s.items.length+' Fragen beantwortet. Unbeantwortete Fragen werden nicht gewertet.'+(s.mode==='exam'?' Die Prüfungssimulation erhält keine Bestehenswertung.':'')))return;
+ end(true)}
+function end(partial=false){let s=session;if(!s)return;partial=partial===true;let exam=s.mode==='exam',unanswered=s.items.filter(x=>x.chosen===null).length;if(!partial&&exam&&unanswered&&!confirm(unanswered+' Fragen sind unbeantwortet und werden als falsch gewertet. Prüfung wirklich abgeben?'))return;
+ let evaluated=partial?s.items.filter(x=>x.chosen!==null):s.items;
+ let total=evaluated.length,correct=evaluated.filter(x=>x.chosen===MAP.get(x.id).c).length;let incorrect=evaluated.filter(x=>x.chosen!==MAP.get(x.id).c);
+ if(exam)for(let x of evaluated)record(x.id,x.chosen===MAP.get(x.id).c);
+ let groups=Object.keys(GROUPS).map(a=>{let list=evaluated.filter(x=>areaOf(x.id)===a);return {a,n:list.length,c:list.filter(x=>x.chosen===MAP.get(x.id).c).length}}).filter(g=>g.n);
  let passed=correct/total>=.75&&groups.every(g=>g.c/g.n>=.5);
  last={mode:s.mode,catalog:s.catalog,area:s.area,ids:s.items.map(x=>x.id),wrong:incorrect.map(x=>x.id)};
  session=null;clear(KEYS.session);
- $('result').textContent=correct+' von '+total+' richtig ('+pct(correct,total)+' %)';
- $('resultState').className='resultstate '+(exam?(passed?'pass':'fail'):(correct===total?'pass':''));
- $('resultState').textContent=exam?(passed?'Prüfung bestanden':'Prüfung nicht bestanden'):(correct===total?'Alle Fragen richtig!':'Training abgeschlossen');
- let box=$('breakdown');box.replaceChildren();let p=document.createElement('p');p.className='muted';p.textContent=exam?'Bestanden ab 75 % insgesamt und mindestens 50 % in jedem Sachgebiet.':'Deine Ergebnisse nach Sachgebiet:';box.append(p);
+ $('result').textContent=total?correct+' von '+total+' richtig ('+pct(correct,total)+' %)':'Keine Fragen beantwortet';
+ $('resultState').className='resultstate '+(partial?'':exam?(passed?'pass':'fail'):(correct===total?'pass':''));
+ $('resultState').textContent=partial?(exam?'Prüfungssimulation vorzeitig beendet – keine Bestehenswertung':'Runde vorzeitig beendet'):exam?(passed?'Prüfung bestanden':'Prüfung nicht bestanden'):(correct===total?'Alle Fragen richtig!':'Training abgeschlossen');
+ let box=$('breakdown');box.replaceChildren();let p=document.createElement('p');p.className='muted';p.textContent=partial?'Beantwortet: '+total+' / '+s.items.length+' · '+unanswered+' nicht gewertet.':exam?'Bestanden ab 75 % insgesamt und mindestens 50 % in jedem Sachgebiet.':'Deine Ergebnisse nach Sachgebiet:';box.append(p);
  let t=document.createElement('table');t.innerHTML='<thead><tr><th>Sachgebiet</th><th>Richtig</th><th>Quote</th></tr></thead>';let body=document.createElement('tbody');
- groups.forEach(g=>{let tr=document.createElement('tr');for(let v of [g.a+' · '+GROUPS[g.a],g.c+' / '+g.n,pct(g.c,g.n)+' %']){let td=document.createElement('td');td.textContent=v;tr.append(td)}if(exam&&g.c/g.n<.5)tr.lastChild.className='incorrect';body.append(tr)});t.append(body);box.append(t);
+ groups.forEach(g=>{let tr=document.createElement('tr');for(let v of [g.a+' · '+GROUPS[g.a],g.c+' / '+g.n,pct(g.c,g.n)+' %']){let td=document.createElement('td');td.textContent=v;tr.append(td)}if(exam&&!partial&&g.c/g.n<.5)tr.lastChild.className='incorrect';body.append(tr)});t.append(body);if(groups.length)box.append(t);
  $('retry').hidden=last.wrong.length===0;$('retry').textContent='Falsche Fragen wiederholen ('+last.wrong.length+')';
- let review=$('review');review.replaceChildren();if(incorrect.length){let det=document.createElement('details');let sum=document.createElement('summary');sum.textContent='Falsche und unbeantwortete Fragen ansehen';sum.style.marginTop='18px';det.append(sum);
+ let review=$('review');review.replaceChildren();if(incorrect.length){let det=document.createElement('details');let sum=document.createElement('summary');sum.textContent=partial?'Falsche Fragen ansehen':'Falsche und unbeantwortete Fragen ansehen';sum.style.marginTop='18px';det.append(sum);
  incorrect.forEach(x=>{let q=MAP.get(x.id),r=document.createElement('div');r.className='review';let title=document.createElement('strong');title.textContent=(s.catalog==='E'?E_MAP.get(x.id):q.code)+' · '+q.q;r.append(title);if(q.img){let img=document.createElement('img');img.src=q.img;img.alt='Originalabbildung';img.style.maxWidth='100%';img.style.display='block';img.style.margin='10px 0';r.append(img)}let a=document.createElement('p');a.className='incorrect';a.textContent='Deine Antwort: '+(x.chosen===null?'Keine Antwort':q.a[x.chosen]);let b=document.createElement('p');b.className='correct';b.textContent='Richtig: '+q.a[q.c];r.append(a,b);det.append(r)});review.append(det)}
  setView('done')}
 function goHome(){refreshStart();setView('start')}
@@ -199,7 +205,7 @@ $('catAll').onclick=()=>setCatalog('all');$('catE').onclick=()=>setCatalog('E');
  $('learnBtn').onclick=()=>launch('learn');$('errorBtn').onclick=()=>launch('errors');$('examBtn').onclick=()=>launch('exam');
  $('resume').onclick=()=>{if(validSession(session)){setView('quiz');render()}};
  $('reset').onclick=()=>{if(confirm('Den gesamten gespeicherten FB3-Lernfortschritt und die offene Runde löschen?')){stats={};session=null;clear(KEYS.stats);clear(KEYS.session);refreshStart()}};
- $('next').onclick=next;$('back').onclick=back;$('finish').onclick=end;$('homeQuiz').onclick=goHome;$('homeDone').onclick=goHome;
+ $('next').onclick=next;$('back').onclick=back;$('finish').onclick=end;$('endQuiz').onclick=endEarly;$('endStart').onclick=endEarly;$('homeQuiz').onclick=goHome;$('homeDone').onclick=goHome;
  $('again').onclick=()=>{if(!last)return;catalog=last.catalog;initArea(last.area);launch(last.mode==='exam'?'exam':last.mode,last.mode==='exam'?null:last.ids)};
  $('retry').onclick=()=>{if(last){catalog=last.catalog;initArea(last.area);launch('errors',last.wrong)}};
  initArea(config.area);
